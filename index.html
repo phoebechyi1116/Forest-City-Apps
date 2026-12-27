@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FC 选房</title>
+<meta name="apple-mobile-web-app-title" content="FC 选房">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f2a2a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#0f2a2a;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0f2a2a}
+#m{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe3dc;font:15px/1.5 -apple-system,system-ui,sans-serif;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="m">正在打开 Forest City 选房助手…</div>
+<script>
+// Independent agent aid. This page only shows the app below and keeps this phone's sign-in.
+// Paste the Google Apps Script web app link (ends with /exec) between the quotes:
+var APP_URL = 'https://script.google.com/macros/s/AKfycbzLzV3a0JaaZ3JycLtYzqMqKodXy45e5AM2EZuKzw6Er_7zPAi9czNB0ZQyq5hCgjXb/exec';
+
+// Sign-in memory: the app inside sends this page its login code, kept only in this phone's storage (never in the link).
+var K = 'fc_token';
+function okOrigin(o){ return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(o) || o === 'https://script.google.com'; }
+addEventListener('message', function (e) {
+  if (!okOrigin(e.origin) || !e.data || !e.data.fc) return;
+  try {
+    if (e.data.fc === 'hello') e.source.postMessage({ fc: 'token', t: localStorage.getItem(K) || '' }, e.origin);
+    else if (e.data.fc === 'save' && typeof e.data.t === 'string') localStorage.setItem(K, e.data.t);
+  } catch (err) {}
+});
+if (APP_URL.indexOf('PASTE') === 0) {
+  document.getElementById('m').textContent = 'APP_URL not set yet.';
+} else {
+  var f = document.createElement('iframe');
+  f.src = APP_URL; f.title = 'Forest City';
+  f.allow = 'clipboard-write';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
